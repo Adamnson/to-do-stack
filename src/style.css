@@ -1,12 +1,30 @@
+/* @font-face {
+  font-family: chalk;
+  src: url("./assets/chalk/OTF/ChalkBoard.otf")
+} */
+
+
 .done {
   text-decoration: line-through;
+  color: grey;
 }
 
 button {
   background: none;
   border: none;
+  height: 2rem;
+  /* font-family: chalk; */
+  font-size: 2rem;
 }
 
 h2 {
   margin-bottom: 0;
+  font-size: 2.5rem;
 }
+
+span {
+  font-size: 2rem;
+  /* font-family: chalk; */
+  font-size: 2rem;
+}
+
