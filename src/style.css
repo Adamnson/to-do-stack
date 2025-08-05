@@ -1,0 +1,12 @@
+.done {
+  text-decoration: line-through;
+}
+
+button {
+  background: none;
+  border: none;
+}
+
+h2 {
+  margin-bottom: 0;
+}

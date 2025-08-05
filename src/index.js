@@ -1,4 +1,5 @@
 import $ from 'jquery';
+import "./style.css"
 
 function Category(name, tasks){
   if(!new.target){
@@ -15,16 +16,29 @@ let fluid = new Category("Fluid", ["Project Euler", "Reading HBR/MIT Sloan", "Ty
 let categories = [ bigRock, smallRock, fluid ]
 
 categories.forEach((ct) => {
-  let div = document.createElement("div")
-  let heading = document.createElement("h2")
-  console.log(ct.name)
-  div.setAttribute("id", ct.name.split(" ").join(""))
-  heading = ct.name
-  $(".task-list").append(div)
-  let str = "</br>&nbsp;| </br>"
-  $.each(ct.tasks,function(_,values){
-    str += `&nbsp;|--&nbsp;${values}</br>`
+  let div = $('<div>', {
+    id: ct.name.split(" ").join("")
   })
+  let heading = $('<h2>',{
+    text: ct.name
+  })
+
+  $(".task-list").append(div)
+  let str = "&nbsp;| </br>"
   div.append(heading)
-  div.innerHTML += str + "</br></br>"
+  div.append(str)
+  $.each(ct.tasks,function(_,values){
+    let btn = $('<button>',{
+      text: values,
+      click: function(){
+        this.classList.toggle("done")
+      }
+    })
+    let span = $('<span>', {
+      html: `&nbsp;|--&nbsp;`
+    })
+    span.append(btn)
+    span.append("</br>")
+    div.append(span)
+  })
 })
